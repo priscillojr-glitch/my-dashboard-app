@@ -46,6 +46,11 @@ export async function GET() {
     return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
   }
 
+  const shouldFail = false;
+
+  if (shouldFail) {
+    return NextResponse.json({ message: "Server error" }, { status: 500 });
+  }
   const users: UserDto[] = [
     { id: 1, name: "John Doe", email: "john@email.com", role: "Admin" },
     { id: 2, name: "Jane Smith", email: "jane@email.com", role: "User" },
